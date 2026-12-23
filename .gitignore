@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+*.tmp
+.env
+# Everything personal lives in data/: settings and API keys, Google sign-in,
+# Telegram token, chat history, memory, habits, reminders, browser profile.
+data/
+client_secret*.json
+google_credentials*.json
