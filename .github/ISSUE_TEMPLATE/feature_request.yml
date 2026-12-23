@@ -1,0 +1,35 @@
+name: ✨ Feature request
+description: Suggest a new ability or an improvement for Mochi.
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: Got an idea for Mochi? 🍡 Tell us about it!
+  - type: textarea
+    id: problem
+    attributes:
+      label: What would you like Mochi to do?
+      description: Describe it the way you'd ask Mochi, and why it would help you.
+      placeholder: I'd love to say "Mochi, ..." so that ...
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: How could it work?
+      description: Any ideas on how it should behave, look or be turned on and off.
+  - type: textarea
+    id: safety
+    attributes:
+      label: Safety and privacy
+      description: Does this touch files, money, messages or personal data? How should Mochi ask before acting?
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives you've tried
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Contributing
+      options:
+        - label: I'd like to help build this

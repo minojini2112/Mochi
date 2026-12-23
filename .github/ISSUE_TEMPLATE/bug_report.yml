@@ -1,0 +1,81 @@
+name: 🐛 Bug report
+description: Something in Mochi doesn't work as expected.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping make Mochi better! 🍡
+        **Please remove API keys, tokens, email addresses and personal paths** from anything you paste.
+        Found a security problem? Don't post it here: see [SECURITY.md](https://github.com/minojini2112/Mochi/blob/main/SECURITY.md).
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What did you ask Mochi or do, and what went wrong?
+      placeholder: I said "move all the PDFs in Downloads to a new folder" and Mochi ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Run run_debug.bat
+        2. Say "Hey Mochi, ..."
+        3. ...
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Which part of Mochi?
+      options:
+        - Character / chat window
+        - Brain (Gemini / Ollama)
+        - Voice (wake word, push-to-talk, speech)
+        - Apps, files and system
+        - Web / browser control
+        - Screen (eyes)
+        - Reminders / morning brief
+        - Gmail / Calendar
+        - Telegram phone remote
+        - Setup / install
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Error messages
+      description: Run `run_debug.bat` and paste the error from the console (remove keys and personal info).
+      render: text
+  - type: input
+    id: version
+    attributes:
+      label: Mochi version or commit
+      placeholder: v1.0.0
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version
+      placeholder: Windows 11 23H2
+  - type: input
+    id: python
+    attributes:
+      label: Python version
+      placeholder: "3.12"
+  - type: dropdown
+    id: provider
+    attributes:
+      label: Brain provider
+      options:
+        - Gemini
+        - Ollama
+        - Not sure
