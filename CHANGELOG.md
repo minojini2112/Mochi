@@ -29,7 +29,7 @@ The first public, open-source release of Mochi. 🍡
 - **Safety**: permission levels with Allow cards, a plan preview, "Mochi, stop!" emergency stop
   (Ctrl+Alt+S), undo for the last task, an action log, and a rule never to type passwords or
   card numbers.
-- Open-source project files: MIT License, contributing guide, security policy, issue and pull
+- Open-source project files: MIT License, contributing guide, code of conduct, security policy, issue and pull
   request templates.
 
 [Unreleased]: https://github.com/minojini2112/Mochi/compare/v1.0.0...HEAD

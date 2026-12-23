@@ -349,7 +349,8 @@ and chat window react on their own, so new abilities get animations for free.
 Contributions are very welcome: bug fixes, new tools, animations, translations and docs.
 Read [CONTRIBUTING.md](CONTRIBUTING.md) to get started, and use the
 [issue templates](https://github.com/minojini2112/Mochi/issues/new/choose) to report a bug or
-suggest a feature. Changes are listed in [CHANGELOG.md](CHANGELOG.md).
+suggest a feature. Changes are listed in [CHANGELOG.md](CHANGELOG.md). Please follow the
+[code of conduct](CODE_OF_CONDUCT.md).
 
 ## Security
 
