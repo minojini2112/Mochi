@@ -1,4 +1,5 @@
 PySide6>=6.6
+certifi>=2024.2
 # Phase 3: voice
 sounddevice>=0.4.6
 numpy>=1.24

@@ -1,6 +1,7 @@
 """Phase 5: searching the web, reading pages, opening links."""
 import html
 import re
+import ssl
 import urllib.parse
 import urllib.request
 import webbrowser
@@ -46,10 +47,25 @@ class _TextExtractor(HTMLParser):
         return re.sub(r"\n\s*\n+", "\n\n", t).strip()
 
 
-def _fetch(url: str, timeout: int = 15, headers: dict = None) -> str:
-    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Language": "en",
-                                               **(headers or {})})
-    with urllib.request.urlopen(req, timeout=timeout) as r:
+def _ssl_context() -> ssl.SSLContext:
+    """Windows' certificate store plus certifi's bundle, so sites whose certificate chain
+    Windows doesn't know yet still open."""
+    ctx = ssl.create_default_context()
+    try:
+        import certifi
+        ctx.load_verify_locations(certifi.where())
+    except Exception:
+        pass
+    return ctx
+
+
+_SSL = _ssl_context()
+
+
+def _fetch(url: str, timeout: int = 15, headers: dict = None, data: bytes = None) -> str:
+    req = urllib.request.Request(url, data=data, headers={"User-Agent": UA, "Accept-Language": "en",
+                                                          **(headers or {})})
+    with urllib.request.urlopen(req, timeout=timeout, context=_SSL) as r:
         ctype = r.headers.get("Content-Type", "")
         if "html" not in ctype and "text" not in ctype:
             raise ToolError(f"That link isn't a web page ({ctype or 'unknown type'}).")
@@ -75,7 +91,20 @@ def _duckduckgo(query: str, n: int = 6) -> list:
         if url.startswith("//"):
             url = "https:" + url
         results.append((strip(title), url, snippets[i] if i < len(snippets) else ""))
+    if not results:
+        results = _duckduckgo_lite(query, n)
     return results
+
+
+def _duckduckgo_lite(query: str, n: int = 6) -> list:
+    """DuckDuckGo's lite page: used when the normal page answers with a bot check."""
+    page = _fetch("https://lite.duckduckgo.com/lite/",
+                  data=urllib.parse.urlencode({"q": query}).encode())
+    strip = lambda s: html.unescape(re.sub(r"<.*?>", "", s)).strip()
+    links = re.findall(r"<a[^>]*href=\"([^\"]+)\"[^>]*class='result-link'[^>]*>(.*?)</a>", page, re.S)
+    snippets = [strip(x) for x in re.findall(r"class='result-snippet'[^>]*>(.*?)</td>", page, re.S)]
+    return [(strip(t), html.unescape(u), snippets[i] if i < len(snippets) else "")
+            for i, (u, t) in enumerate(links[:n])]
 
 
 @tool("Search the internet for up-to-date information (news, weather, facts, prices, how-tos). "

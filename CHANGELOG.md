@@ -6,6 +6,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Fixed
+
+- Web search works again when DuckDuckGo answers with a bot check (falls back to its lite page).
+- Reading web pages no longer fails on sites whose certificate chain Windows does not know yet.
+
 ## [1.0.0] - 2026-12-23
 
 The first public, open-source release of Mochi. 🍡
