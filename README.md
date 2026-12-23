@@ -18,8 +18,8 @@ Windows desktop, listens, thinks, and does things on the laptop.
 - 🖐 **Hands**: opens apps, manages files and windows, changes volume and brightness, with undo.
 - 🌐 **Web and browser**: searches, summarises pages and fills in forms in its own browser window.
 - 👀 **Eyes**: explains what's on your screen when you ask.
-- 📅 **Agent**: reminders, a morning brief, Gmail and Calendar, documents, saved routines,
-  and a Telegram phone remote.
+- 📅 **Agent**: reminders, a morning brief, documents and saved routines, plus Gmail and
+  Calendar and a Telegram phone remote (beta, one-time setup).
 - 🛡 **Safe by design**: Allow cards before risky steps, an emergency stop, undo and an action log.
   Your data stays on your laptop.
 
@@ -197,7 +197,9 @@ types and picks options itself, reading the page after every step.
   routines* shows them too. They're saved in `data\reminders.json`, and anything missed while
   the laptop was off pops up when Mochi starts (a missed morning brief is skipped, not run at 4 pm).
 
-#### Gmail and Google Calendar
+#### Gmail and Google Calendar (beta)
+
+> **Beta:** needs a one-time setup and hasn't been tested as widely as the rest of Mochi yet. If something doesn't work, please [open an issue](https://github.com/minojini2112/Mochi/issues/new/choose).
 "Any important emails today?", "read the email from Alex", "draft a polite reply saying I'll be
 late", "what's on my calendar tomorrow?", "add Physics exam on Friday at 9am".
 
@@ -253,7 +255,9 @@ first thing. Want a *start my day* routine?".
 - "What have you learned about my habits?" shows it. "Forget my habits" clears it.
   `"learn_habits": false` in settings turns it off.
 
-#### Phone remote (Telegram)
+#### Phone remote (Telegram) (beta)
+
+> **Beta:** needs a one-time setup and hasn't been tested as widely as the rest of Mochi yet. If something doesn't work, please [open an issue](https://github.com/minojini2112/Mochi/issues/new/choose).
 Message Mochi from your phone and it runs the task on your laptop: "what's my battery?",
 "open Spotify and play lo-fi", "remind me at 6 to study", "any new emails?". Anything that needs
 permission shows **Allow / Not now** buttons on your phone (and the usual card on the laptop).
@@ -339,8 +343,8 @@ and chat window react on their own, so new abilities get animations for free.
    risky steps, undo where possible, a "Mochi, stop!" emergency stop, and an action log.
 5. **Web** (done): search and browse for you, summarise pages.
 6. **Eyes** (done): understand the screen ("explain this error on my screen").
-7. **Agent** (done): browser control, reminders and morning brief, Gmail and Calendar, proactive
-   help, saved workflows, documents, habit memory, Telegram phone remote.
+7. **Agent** (done): browser control, reminders and morning brief, proactive help, saved
+   workflows, documents, habit memory. Gmail and Calendar and the Telegram phone remote are in beta.
 8. **Next**: developer helper (VS Code and terminal tasks), clipboard helper, a settings panel,
    start with Windows.
 

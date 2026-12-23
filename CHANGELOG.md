@@ -6,6 +6,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Changed
+
+- Gmail and Google Calendar and the Telegram phone remote are marked as beta in the README.
+
 ### Fixed
 
 - Web search works again when DuckDuckGo answers with a bot check (falls back to its lite page).
